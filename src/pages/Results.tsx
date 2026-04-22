@@ -18,6 +18,7 @@ import {
   Beaker,
   Activity,
 } from "lucide-react";
+import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 
 type Conclusion = "better" | "slight" | "recheck" | "worse";

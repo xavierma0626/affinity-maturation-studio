@@ -22,6 +22,7 @@ import {
   Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AppHeader from "@/components/AppHeader";
 
 type Risk = "low" | "med" | "high";
 

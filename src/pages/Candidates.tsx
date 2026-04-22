@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Pause,
 } from "lucide-react";
+import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 

@@ -20,6 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AppHeader from "@/components/AppHeader";
 
 type Level = "high" | "medium" | "low";
 

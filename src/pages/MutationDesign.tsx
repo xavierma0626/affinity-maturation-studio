@@ -18,6 +18,7 @@ import {
   Telescope,
   ArrowRight,
 } from "lucide-react";
+import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 
 type Mode = "single" | "multi" | "combo";
