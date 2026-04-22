@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Upload,
   ListChecks,
@@ -15,6 +16,8 @@ import {
   ChevronRight,
   Dna,
   Beaker,
+  Atom,
+  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -248,15 +251,23 @@ const Index = () => {
               本项目最近一次结构预测于 <span className="font-mono-data text-foreground">2026-04-22 09:14</span> 完成
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                <Upload className="h-4 w-4" />
-                上传新序列
+              <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+                <Link to="/results">
+                  <Upload className="h-4 w-4" />
+                  上传新序列
+                </Link>
               </Button>
               <Button asChild size="sm" variant="outline" className="gap-1.5">
-                <a href="/candidates">
+                <Link to="/candidates">
                   <ListChecks className="h-4 w-4" />
                   查看候选列表
-                </a>
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="gap-1.5">
+                <Link to="/mutation-design">
+                  <Atom className="h-4 w-4" />
+                  突变设计
+                </Link>
               </Button>
               <Button size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
                 <FileDown className="h-4 w-4" />
@@ -335,6 +346,73 @@ const Index = () => {
               title="优先补 BLI / SPR"
               body="通过生物层干涉或表面等离子共振验证真实亲和力变化。"
             />
+          </div>
+        </section>
+
+        {/* ============ QUICK NAV ============ */}
+        <section className="mb-6">
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+              工作流快捷入口 · Quick Access
+            </h2>
+            <span className="text-xs text-muted-foreground">点击进入对应工作台</span>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              {
+                to: "/candidates",
+                title: "候选库",
+                desc: "浏览所有候选抗体，按优先级筛选并进入详情",
+                icon: ListChecks,
+                tone: "primary" as const,
+                meta: "18 个候选 · 5 高优先级",
+              },
+              {
+                to: "/mutation-design",
+                title: "突变设计",
+                desc: "配置参数生成 12 / 24 / 48 个变体方案",
+                icon: Atom,
+                tone: "accent" as const,
+                meta: "3 个推荐方案待选",
+              },
+              {
+                to: "/results",
+                title: "实验结果回填",
+                desc: "上传 SPR / BLI / ELISA 数据，自动比对预测",
+                icon: FlaskConical,
+                tone: "info" as const,
+                meta: "本轮命中率 58%",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              const tones = {
+                primary: { icon: "bg-primary text-primary-foreground", hover: "hover:border-primary/40" },
+                accent: { icon: "bg-accent text-accent-foreground", hover: "hover:border-accent/40" },
+                info: { icon: "bg-info text-info-foreground", hover: "hover:border-info/40" },
+              };
+              const t = tones[item.tone];
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`group relative flex flex-col gap-3 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-card transition-all hover:shadow-elevated ${t.hover}`}
+                >
+                  <div className="flex items-start justify-between">
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${t.icon}`}>
+                      <Icon className="h-5 w-5" strokeWidth={2.25} />
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-foreground" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                  <p className="font-mono-data text-[11px] uppercase tracking-wider text-muted-foreground">
+                    {item.meta}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
