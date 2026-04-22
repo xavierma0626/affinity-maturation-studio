@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Upload,
   ListChecks,
@@ -15,6 +16,8 @@ import {
   ChevronRight,
   Dna,
   Beaker,
+  Atom,
+  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -248,15 +251,23 @@ const Index = () => {
               本项目最近一次结构预测于 <span className="font-mono-data text-foreground">2026-04-22 09:14</span> 完成
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                <Upload className="h-4 w-4" />
-                上传新序列
+              <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+                <Link to="/results">
+                  <Upload className="h-4 w-4" />
+                  上传新序列
+                </Link>
               </Button>
               <Button asChild size="sm" variant="outline" className="gap-1.5">
-                <a href="/candidates">
+                <Link to="/candidates">
                   <ListChecks className="h-4 w-4" />
                   查看候选列表
-                </a>
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="gap-1.5">
+                <Link to="/mutation-design">
+                  <Atom className="h-4 w-4" />
+                  突变设计
+                </Link>
               </Button>
               <Button size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
                 <FileDown className="h-4 w-4" />
