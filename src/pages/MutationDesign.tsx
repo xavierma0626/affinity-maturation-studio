@@ -290,13 +290,13 @@ const MutationDesign = () => {
                 <div>
                   <FieldLabel>设计模式</FieldLabel>
                   <div className="space-y-1.5">
-                    <RadioCard selected={mode === "single"} value="single" onSelect={setMode}>
+                    <RadioCard<Mode> selected={mode === "single"} value="single" onSelect={setMode}>
                       单点突变优先
                     </RadioCard>
-                    <RadioCard selected={mode === "multi"} value="multi" onSelect={setMode}>
+                    <RadioCard<Mode> selected={mode === "multi"} value="multi" onSelect={setMode}>
                       多位点扫描
                     </RadioCard>
-                    <RadioCard selected={mode === "combo"} value="combo" onSelect={setMode}>
+                    <RadioCard<Mode> selected={mode === "combo"} value="combo" onSelect={setMode}>
                       双突变组合
                     </RadioCard>
                   </div>
@@ -306,17 +306,17 @@ const MutationDesign = () => {
                 <div>
                   <FieldLabel>允许修改区域</FieldLabel>
                   <div className="space-y-1.5">
-                    <RadioCard selected={region === "cdr"} value="cdr" onSelect={setRegion}>
+                    <RadioCard<Region> selected={region === "cdr"} value="cdr" onSelect={setRegion}>
                       仅 CDR
                     </RadioCard>
-                    <RadioCard
+                    <RadioCard<Region>
                       selected={region === "cdr-near"}
                       value="cdr-near"
                       onSelect={setRegion}
                     >
                       CDR + 邻近位点
                     </RadioCard>
-                    <RadioCard
+                    <RadioCard<Region>
                       selected={region === "framework"}
                       value="framework"
                       onSelect={setRegion}
