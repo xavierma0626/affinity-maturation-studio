@@ -24,7 +24,7 @@ type Mode = "single" | "multi" | "combo";
 type Region = "cdr" | "cdr-near" | "framework";
 type Count = 12 | 24 | 48;
 
-const RadioCard = <T extends string | number>({
+const RadioCard = <T,>({
   selected,
   value,
   onSelect,
