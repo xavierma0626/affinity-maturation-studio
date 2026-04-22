@@ -65,17 +65,18 @@ const Toggle = ({
   onToggle: () => void;
   label: string;
 }) => (
-  <label
-    className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-3 py-2.5 transition-all ${
+  <button
+    type="button"
+    onClick={onToggle}
+    aria-pressed={active}
+    className={`flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2.5 transition-all ${
       active ? "border-primary/40 bg-primary/5" : "border-border bg-card hover:border-primary/30"
     }`}
   >
-    <span className={`text-sm ${active ? "text-foreground font-medium" : "text-muted-foreground"}`}>
+    <span className={`text-sm ${active ? "font-medium text-foreground" : "text-muted-foreground"}`}>
       {label}
     </span>
-    <button
-      type="button"
-      onClick={onToggle}
+    <span
       className={`relative h-5 w-9 rounded-full transition-colors ${
         active ? "bg-primary" : "bg-secondary"
       }`}
@@ -85,8 +86,8 @@ const Toggle = ({
           active ? "translate-x-4" : "translate-x-0.5"
         }`}
       />
-    </button>
-  </label>
+    </span>
+  </button>
 );
 
 const FieldLabel = ({ children, hint }: { children: React.ReactNode; hint?: string }) => (

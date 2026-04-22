@@ -230,9 +230,11 @@ const Index = () => {
                   突变设计
                 </Link>
               </Button>
-              <Button size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
-                <FileDown className="h-4 w-4" />
-                导出项目报告
+              <Button asChild size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
+                <Link to="/reports">
+                  <FileDown className="h-4 w-4" />
+                  导出项目报告
+                </Link>
               </Button>
             </div>
           </div>

@@ -10,7 +10,7 @@ const navItems = [
   { label: "候选库", to: "/candidates" },
   { label: "突变设计", to: "/mutation-design" },
   { label: "实验计划", to: "/results" },
-  { label: "报告", to: "/results" },
+  { label: "报告", to: "/reports" },
 ] as const;
 
 const AppHeader = ({ current }: AppHeaderProps) => {
