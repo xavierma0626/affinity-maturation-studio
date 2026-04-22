@@ -194,17 +194,23 @@ const Candidates = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <Download className="h-4 w-4" />
-                批量导出
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <Link to="/reports">
+                  <Download className="h-4 w-4" />
+                  批量导出
+                </Link>
               </Button>
-              <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                <FlaskConical className="h-4 w-4" />
-                新建实验批次
+              <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+                <Link to="/results">
+                  <FlaskConical className="h-4 w-4" />
+                  新建实验批次
+                </Link>
               </Button>
-              <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
-                <Info className="h-4 w-4" />
-                查看排序逻辑
+              <Button asChild variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
+                <Link to="/reports">
+                  <Info className="h-4 w-4" />
+                  查看排序逻辑
+                </Link>
               </Button>
             </div>
           </div>
@@ -354,12 +360,13 @@ const Candidates = () => {
 
                       {/* Action */}
                       <td className="px-5 py-4">
-                        <button
+                        <Link
+                          to={c.action === "design" ? "/mutation-design" : c.action === "experiment" ? "/results" : `/candidates/${c.id}`}
                           className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${a.cls}`}
                         >
                           <ActionIcon className="h-3.5 w-3.5" strokeWidth={2.5} />
                           {a.label}
-                        </button>
+                        </Link>
                       </td>
                     </tr>
                   );

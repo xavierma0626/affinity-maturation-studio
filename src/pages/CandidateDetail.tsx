@@ -263,17 +263,23 @@ const CandidateDetail = () => {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" className="gap-1.5">
-              <Share2 className="h-4 w-4" />
-              分享
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <Link to="/reports">
+                <Share2 className="h-4 w-4" />
+                分享
+              </Link>
             </Button>
-            <Button variant="outline" size="sm" className="gap-1.5">
-              <Download className="h-4 w-4" />
-              导出报告
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <Link to="/reports">
+                <Download className="h-4 w-4" />
+                导出报告
+              </Link>
             </Button>
-            <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-              <FlaskConical className="h-4 w-4" />
-              新建实验批次
+            <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+              <Link to="/results">
+                <FlaskConical className="h-4 w-4" />
+                新建实验批次
+              </Link>
             </Button>
           </div>
         </section>

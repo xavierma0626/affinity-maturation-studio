@@ -540,18 +540,24 @@ const MutationDesign = () => {
                   个变体已就绪
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="outline" size="sm" className="gap-1.5">
-                    <Download className="h-4 w-4" />
-                    导出 Excel
+                  <Button asChild variant="outline" size="sm" className="gap-1.5">
+                    <Link to="/reports">
+                      <Download className="h-4 w-4" />
+                      导出 Excel
+                    </Link>
                   </Button>
-                  <Button variant="outline" size="sm" className="gap-1.5">
-                    <Grid3x3 className="h-4 w-4" />
-                    生成实验板布局
+                  <Button asChild variant="outline" size="sm" className="gap-1.5">
+                    <Link to="/results">
+                      <Grid3x3 className="h-4 w-4" />
+                      生成实验板布局
+                    </Link>
                   </Button>
-                  <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                    <FlaskConical className="h-4 w-4" />
-                    加入实验批次
-                    <ArrowRight className="h-3.5 w-3.5" />
+                  <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+                    <Link to="/results">
+                      <FlaskConical className="h-4 w-4" />
+                      加入实验批次
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </Button>
                 </div>
               </div>
