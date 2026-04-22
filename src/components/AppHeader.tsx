@@ -1,9 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Dna } from "lucide-react";
-
-interface AppHeaderProps {
-  current: "概览" | "候选库" | "突变设计" | "实验计划" | "报告";
-}
 
 const navItems = [
   { label: "概览", to: "/" },
@@ -13,7 +9,19 @@ const navItems = [
   { label: "报告", to: "/reports" },
 ] as const;
 
-const AppHeader = ({ current }: AppHeaderProps) => {
+const getCurrentLabel = (pathname: string) => {
+  if (pathname === "/") return "概览";
+  if (pathname.startsWith("/candidates")) return "候选库";
+  if (pathname.startsWith("/mutation-design")) return "突变设计";
+  if (pathname.startsWith("/results")) return "实验计划";
+  if (pathname.startsWith("/reports")) return "报告";
+  return "";
+};
+
+const AppHeader = () => {
+  const { pathname } = useLocation();
+  const current = getCurrentLabel(pathname);
+
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-3">
@@ -30,19 +38,23 @@ const AppHeader = ({ current }: AppHeaderProps) => {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
-                current === item.label
-                  ? "bg-secondary font-medium text-foreground"
-                  : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const active = current === item.label;
+            return (
+              <Link
+                key={item.label}
+                to={item.to}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                  active
+                    ? "bg-secondary font-semibold text-foreground shadow-sm ring-1 ring-inset ring-border"
+                    : "text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
