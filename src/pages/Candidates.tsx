@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Pause,
 } from "lucide-react";
+import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -165,50 +166,7 @@ const Candidates = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      {/* TOP NAV */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-3">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground shadow-glow">
-              <Dna className="h-5 w-5" strokeWidth={2.5} />
-            </div>
-            <div className="leading-tight">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                AffinityLab
-              </p>
-              <p className="text-sm font-semibold text-foreground">Antibody Maturation Suite</p>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {[
-              { n: "概览", to: "/" },
-              { n: "候选库", to: "/candidates" },
-              { n: "突变设计", to: "#" },
-              { n: "实验计划", to: "#" },
-              { n: "报告", to: "#" },
-            ].map((item) => (
-              <Link
-                key={item.n}
-                to={item.to}
-                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
-                  item.n === "候选库"
-                    ? "bg-secondary font-medium text-foreground"
-                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-                }`}
-              >
-                {item.n}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-accent text-sm font-semibold text-accent-foreground">
-              X
-            </div>
-          </div>
-        </div>
-      </header>
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         {/* BREADCRUMB + TITLE + ACTIONS */}
@@ -236,17 +194,23 @@ const Candidates = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-1.5">
-                <Download className="h-4 w-4" />
-                批量导出
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <Link to="/reports">
+                  <Download className="h-4 w-4" />
+                  批量导出
+                </Link>
               </Button>
-              <Button size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                <FlaskConical className="h-4 w-4" />
-                新建实验批次
+              <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
+                <Link to="/results">
+                  <FlaskConical className="h-4 w-4" />
+                  新建实验批次
+                </Link>
               </Button>
-              <Button variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
-                <Info className="h-4 w-4" />
-                查看排序逻辑
+              <Button asChild variant="ghost" size="sm" className="gap-1.5 text-muted-foreground hover:text-foreground">
+                <Link to="/reports">
+                  <Info className="h-4 w-4" />
+                  查看排序逻辑
+                </Link>
               </Button>
             </div>
           </div>
@@ -396,12 +360,13 @@ const Candidates = () => {
 
                       {/* Action */}
                       <td className="px-5 py-4">
-                        <button
+                        <Link
+                          to={c.action === "design" ? "/mutation-design" : c.action === "experiment" ? "/results" : `/candidates/${c.id}`}
                           className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${a.cls}`}
                         >
                           <ActionIcon className="h-3.5 w-3.5" strokeWidth={2.5} />
                           {a.label}
-                        </button>
+                        </Link>
                       </td>
                     </tr>
                   );

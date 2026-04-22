@@ -20,6 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AppHeader from "@/components/AppHeader";
 
 type Level = "high" | "medium" | "low";
 
@@ -164,47 +165,7 @@ const StatRow = ({
 const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      {/* ============ TOP NAV BAR ============ */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary text-primary-foreground shadow-glow">
-              <Dna className="h-5 w-5" strokeWidth={2.5} />
-            </div>
-            <div className="leading-tight">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                AffinityLab
-              </p>
-              <p className="text-sm font-semibold text-foreground">Antibody Maturation Suite</p>
-            </div>
-          </div>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {["概览", "候选库", "突变设计", "实验计划", "报告"].map((n, i) => (
-              <button
-                key={n}
-                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
-                  i === 0
-                    ? "bg-secondary font-medium text-foreground"
-                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-                }`}
-              >
-                {n}
-              </button>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden text-right md:block">
-              <p className="text-xs text-muted-foreground">负责人</p>
-              <p className="text-sm font-medium text-foreground">Dr. XXX</p>
-            </div>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-accent text-sm font-semibold text-accent-foreground">
-              X
-            </div>
-          </div>
-        </div>
-      </header>
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         {/* ============ TITLE ============ */}
@@ -269,9 +230,11 @@ const Index = () => {
                   突变设计
                 </Link>
               </Button>
-              <Button size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
-                <FileDown className="h-4 w-4" />
-                导出项目报告
+              <Button asChild size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
+                <Link to="/reports">
+                  <FileDown className="h-4 w-4" />
+                  导出项目报告
+                </Link>
               </Button>
             </div>
           </div>
