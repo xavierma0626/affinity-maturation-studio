@@ -165,7 +165,7 @@ const StatRow = ({
 const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <AppHeader current="概览" />
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         {/* ============ TITLE ============ */}

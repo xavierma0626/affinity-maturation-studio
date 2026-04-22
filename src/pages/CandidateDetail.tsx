@@ -229,7 +229,7 @@ const CandidateDetail = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <AppHeader current="候选库" />
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         {/* BREADCRUMB */}

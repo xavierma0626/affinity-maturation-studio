@@ -206,7 +206,7 @@ const MutationDesign = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <AppHeader current="突变设计" />
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         {/* BREADCRUMB + TITLE */}

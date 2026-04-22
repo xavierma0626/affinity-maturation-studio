@@ -17,7 +17,7 @@ import AppHeader from "@/components/AppHeader";
 const Reports = () => {
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <AppHeader current="报告" />
+      <AppHeader />
 
       <main className="mx-auto max-w-[1400px] px-6 py-8">
         <div className="mb-5 flex items-center gap-2 text-sm text-muted-foreground">
