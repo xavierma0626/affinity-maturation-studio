@@ -252,9 +252,11 @@ const Index = () => {
                 <Upload className="h-4 w-4" />
                 上传新序列
               </Button>
-              <Button size="sm" variant="outline" className="gap-1.5">
-                <ListChecks className="h-4 w-4" />
-                查看候选列表
+              <Button asChild size="sm" variant="outline" className="gap-1.5">
+                <a href="/candidates">
+                  <ListChecks className="h-4 w-4" />
+                  查看候选列表
+                </a>
               </Button>
               <Button size="sm" variant="ghost" className="gap-1.5 text-foreground hover:bg-secondary">
                 <FileDown className="h-4 w-4" />
