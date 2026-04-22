@@ -343,12 +343,15 @@ const Candidates = () => {
                     >
                       {/* ID */}
                       <td className="px-5 py-4">
-                        <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary">
+                        <Link
+                          to={`/candidates/${c.id}`}
+                          className="flex items-center gap-2.5 group/id"
+                        >
+                          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover/id:bg-primary group-hover/id:text-primary-foreground">
                             <Dna className="h-4 w-4" strokeWidth={2.5} />
                           </div>
                           <div className="leading-tight">
-                            <p className="font-mono-data text-sm font-semibold text-foreground">
+                            <p className="font-mono-data text-sm font-semibold text-foreground group-hover/id:text-primary group-hover/id:underline">
                               {c.id}
                             </p>
                             {c.tags.length > 0 && (
@@ -357,7 +360,7 @@ const Candidates = () => {
                               </p>
                             )}
                           </div>
-                        </div>
+                        </Link>
                       </td>
 
                       {/* Target */}
