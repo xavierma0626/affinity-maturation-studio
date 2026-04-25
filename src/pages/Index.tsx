@@ -210,7 +210,7 @@ const Index = () => {
             </p>
             <div className="flex flex-wrap gap-2">
               <Button asChild size="sm" className="gap-1.5 bg-primary hover:bg-primary/90">
-                <Link to="/results">
+                <Link to="/sequence-setup">
                   <Upload className="h-4 w-4" />
                   上传新序列
                 </Link>

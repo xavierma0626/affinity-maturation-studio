@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Dna } from "lucide-react";
 
 const navItems = [
+  { label: "序列输入", to: "/sequence-setup" },
   { label: "概览", to: "/" },
   { label: "候选库", to: "/candidates" },
   { label: "突变设计", to: "/mutation-design" },
@@ -10,6 +11,7 @@ const navItems = [
 ] as const;
 
 const getCurrentLabel = (pathname: string) => {
+  if (pathname.startsWith("/sequence-setup")) return "序列输入";
   if (pathname === "/") return "概览";
   if (pathname.startsWith("/candidates")) return "候选库";
   if (pathname.startsWith("/mutation-design")) return "突变设计";

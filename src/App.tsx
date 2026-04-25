@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
+import SequenceSetup from "./pages/SequenceSetup.tsx";
 import Candidates from "./pages/Candidates.tsx";
 import CandidateDetail from "./pages/CandidateDetail.tsx";
 import MutationDesign from "./pages/MutationDesign.tsx";
@@ -21,6 +22,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/sequence-setup" element={<SequenceSetup />} />
           <Route path="/candidates" element={<Candidates />} />
           <Route path="/candidates/:id" element={<CandidateDetail />} />
           <Route path="/mutation-design" element={<MutationDesign />} />
